@@ -1,0 +1,968 @@
+<mxfile host="app.diagrams.net" pages="4">
+  <diagram name="Flujo 1 - Enviar Archivo" id="f1">
+    <mxGraphModel dx="2175" dy="1195" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ttl" parent="1" style="text;html=1;fontSize=13;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="FLUJO 1 — Envio de Archivo Protegido (imagen, video, audio, PDF, ZIP, etc.)" vertex="1">
+          <mxGeometry height="22" width="1100" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" parent="1" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" value="El sender activa secure_share, el backend encripta en el Vault y al receiver le llega solo un file_token, no el archivo como tal." vertex="1">
+          <mxGeometry height="16" width="1100" x="20" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_s" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Sender&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="100" x="60" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_f" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Frontend&lt;/b&gt;&lt;br&gt;Web / Mobile" vertex="1">
+          <mxGeometry height="40" width="100" x="260" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_g" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br&gt;Auth + Rate Limit" vertex="1">
+          <mxGeometry height="40" width="100" x="460" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_m" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Message Service&lt;/b&gt;&lt;br&gt;Envio / Push" vertex="1">
+          <mxGeometry height="40" width="100" x="660" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_v" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Secure Vault&lt;/b&gt;&lt;br&gt;Encriptacion + Policy" vertex="1">
+          <mxGeometry height="40" width="100" x="860" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_r" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Receiver&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="100" x="1060" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_s" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;strokeWidth=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="95" as="sourcePoint" />
+            <mxPoint x="110" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_f" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;strokeWidth=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="95" as="sourcePoint" />
+            <mxPoint x="310" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_g" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;strokeWidth=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="95" as="sourcePoint" />
+            <mxPoint x="510" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_m" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;strokeWidth=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="710" y="95" as="sourcePoint" />
+            <mxPoint x="710" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_v" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;strokeWidth=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="910" y="95" as="sourcePoint" />
+            <mxPoint x="910" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_r" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;strokeWidth=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="95" as="sourcePoint" />
+            <mxPoint x="1110" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_lbl" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="1. Sender activa secure_share y elige el archivo" vertex="1">
+          <mxGeometry height="16" width="900" x="20" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_as" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="104" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_af" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=8;align=center;verticalAlign=bottom;labelBackgroundColor=none;" value="activate_secure_share(file, policy)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="116" y="158" as="sourcePoint" />
+            <mxPoint x="304" y="158" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1_n" parent="1" style="text;html=1;fontSize=8;fillColor=#f5f5f5;strokeColor=#cccccc;align=left;whiteSpace=wrap;" value="policy = { allowlist:[receiver_id], can_forward:false, can_screenshot:false, ttl_views:null, expiry:null }" vertex="1">
+          <mxGeometry height="18" width="500" x="20" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_lbl" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="2. Frontend sube el archivo al Gateway (POST multipart con policy en JWT)" vertex="1">
+          <mxGeometry height="16" width="950" x="20" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_af" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=5;align=center;verticalAlign=bottom;labelBackgroundColor=none;startSize=6;" value="POST /v1/files/upload   [multipart/form-data | policy_jwt | Idempotency-Key:uuid]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="316" y="228" as="sourcePoint" />
+            <mxPoint x="504" y="228" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_n" parent="1" style="text;html=1;fontSize=8;fillColor=#f5f5f5;strokeColor=#cccccc;align=left;whiteSpace=wrap;" value="Body: binario + policy_jwt + room_id. El mime_type se detecta automaticamente." vertex="1">
+          <mxGeometry height="18" width="660" x="260" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_lbl" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="3. Gateway valida JWT y manda el binario al Vault" vertex="1">
+          <mxGeometry height="16" width="900" x="20" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="288" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_av" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="904" y="288" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#d6b656;fontSize=8;align=center;verticalAlign=bottom;labelBackgroundColor=none;" value="encrypt(file_bytes, mime_type) + store_policy(policy, file_id:UUID)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="516" y="298" as="sourcePoint" />
+            <mxPoint x="904" y="298" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_n" parent="1" style="text;html=1;fontSize=8;fillColor=#fff2cc;strokeColor=#d6b656;align=left;whiteSpace=wrap;" value="Vault encripta con AES-256-GCM. El binario no sale en claro. Guarda clave + policy + mime_type." vertex="1">
+          <mxGeometry height="18" width="580" x="460" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_lbl" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="4. Vault devuelve un file_token firmado (JWT) que referencia al archivo" vertex="1">
+          <mxGeometry height="16" width="800" x="20" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_av" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="904" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#aaaaaa;dashed=1;fontSize=8;align=center;verticalAlign=bottom;labelBackgroundColor=none;" value="file_token (JWT firmado) + encrypted_storage_ref">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="904" y="370" as="sourcePoint" />
+            <mxPoint x="516" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p5_lbl" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="5. Gateway le pasa al Message Service solo el file_token (sin binario)" vertex="1">
+          <mxGeometry height="16" width="950" x="20" y="402" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_am" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="704" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=8;align=center;verticalAlign=bottom;labelBackgroundColor=none;" value="sendMessage(room_id, sender_id, type=secure_file, file_token, metadata)">
+          <mxGeometry relative="1" x="0.1064" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="516" y="430" as="sourcePoint" />
+            <mxPoint x="704" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p5_n" parent="1" style="text;html=1;fontSize=8;fillColor=#f5f5f5;strokeColor=#cccccc;align=left;whiteSpace=wrap;" value="metadata = { filename, size_bytes, mime_type, secure:true }  —  El receiver ve nombre y tipo pero no el contenido." vertex="1">
+          <mxGeometry height="18" width="680" x="460" y="444" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_lbl" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="6. Push al Receiver con metadatos (no el archivo)" vertex="1">
+          <mxGeometry height="16" width="900" x="20" y="474" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_am" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="704" y="492" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_ar" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="1104" y="492" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=8;align=center;verticalAlign=bottom;labelBackgroundColor=none;" value="PUSH: { file_token, sender_name, filename, mime_type, secure:true }">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="716" y="502" as="sourcePoint" />
+            <mxPoint x="1104" y="502" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p7_lbl" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="7. Message Service confirma entrega" vertex="1">
+          <mxGeometry height="16" width="600" x="20" y="534" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_am" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="704" y="552" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="552" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#aaaaaa;dashed=1;fontSize=8;align=center;verticalAlign=bottom;labelBackgroundColor=none;" value="200 OK  { message_id, delivered_at, status:delivered }">
+          <mxGeometry relative="1" y="-12" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="704" y="562" as="sourcePoint" />
+            <mxPoint x="516" y="562" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p8_lbl" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="8. Gateway responde al Frontend" vertex="1">
+          <mxGeometry height="16" width="600" x="20" y="594" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="612" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_af" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="612" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#aaaaaa;dashed=1;fontSize=8;align=center;verticalAlign=bottom;labelBackgroundColor=none;" value="201 Created  { file_token, message_id, secure:true, policy_active:true }">
+          <mxGeometry relative="1" y="-12" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="504" y="622" as="sourcePoint" />
+            <mxPoint x="316" y="622" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p9_lbl" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="9. El Sender ve confirmacion en pantalla con el cerrojo activo" vertex="1">
+          <mxGeometry height="16" width="600" x="20" y="654" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_af" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="672" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_as" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="104" y="672" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#aaaaaa;dashed=1;fontSize=7;align=center;verticalAlign=bottom;labelBackgroundColor=none;" value="UI: archivo enviado — cerrojo activo — acceso controlado">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="304" y="691.23" as="sourcePoint" />
+            <mxPoint x="116" y="691.23" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fn1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;align=left;verticalAlign=top;" value="&lt;b&gt;DECISION CRITICA&lt;/b&gt;&lt;br&gt;El receiver no recibe el binario en ningun momento. Lo que le llega es un file_token (JWT) que apunta al Vault.&lt;br&gt;Si alguien intercepta el mensaje, no puede hacer nada con el archivo sin pasar por el Vault con identidad valida." vertex="1">
+          <mxGeometry height="90" width="540" x="20" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="fn2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=9;align=left;verticalAlign=top;" value="&lt;b&gt;TIPOS DE ARCHIVO&lt;/b&gt;&lt;br&gt;image/* — jpeg, png, gif, webp, heic&lt;br&gt;video/* — mp4, mov, mkv&lt;br&gt;audio/* — mp3, ogg, m4a, wav&lt;br&gt;application/pdf, .docx, .xlsx, .pptx&lt;br&gt;application/zip y cualquier otro mime_type" vertex="1">
+          <mxGeometry height="90" width="280" x="580" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="fn3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;verticalAlign=top;" value="&lt;b&gt;NOTA TECNICA&lt;/b&gt;&lt;br&gt;El file_token es basicamente un identificador unico firmado que apunta al recurso en el servidor.&lt;br&gt;No se puede reusar ni falsificar." vertex="1">
+          <mxGeometry height="90" width="500" x="880" y="730" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Flujo 2 - Abrir Archivo" id="f2">
+    <mxGraphModel dx="1288" dy="735" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ttl" parent="1" style="text;html=1;fontSize=13;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="FLUJO 2 — Receiver Abre el Archivo (Verificacion de Acceso en Tiempo Real)" vertex="1">
+          <mxGeometry height="22" width="1100" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" parent="1" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" value="Se verifica identidad + policy + allowlist. Si pasa todo, se genera un signed_url con TTL de 60s para ver el archivo sin descargarlo." vertex="1">
+          <mxGeometry height="16" width="1100" x="20" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_r" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Receiver&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="100" x="60" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_f" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Frontend&lt;/b&gt;&lt;br&gt;Secure Viewer" vertex="1">
+          <mxGeometry height="40" width="100" x="260" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_g" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br&gt;Auth + Rate Limit" vertex="1">
+          <mxGeometry height="40" width="100" x="460" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_a" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Auth Service&lt;/b&gt;&lt;br&gt;Identidad + Permisos" vertex="1">
+          <mxGeometry height="40" width="100" x="660" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_v" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Secure Vault&lt;/b&gt;&lt;br&gt;Policy + Encriptacion" vertex="1">
+          <mxGeometry height="40" width="100" x="860" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_l" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Audit Log&lt;/b&gt;&lt;br&gt;Trazabilidad" vertex="1">
+          <mxGeometry height="40" width="100" x="1060" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_r" edge="1" parent="1" source="p9_ar" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="95" as="sourcePoint" />
+            <mxPoint x="110" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_f" edge="1" parent="1" source="p9_af" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="95" as="sourcePoint" />
+            <mxPoint x="310" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_g" edge="1" parent="1" source="p2_ag" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="95" as="sourcePoint" />
+            <mxPoint x="510" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_a" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="710" y="95" as="sourcePoint" />
+            <mxPoint x="710" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_v" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="910" y="95" as="sourcePoint" />
+            <mxPoint x="910" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_l" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="95" as="sourcePoint" />
+            <mxPoint x="1110" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="1. Receiver toca el archivo en el chat" vertex="1">
+          <mxGeometry height="16" width="500" x="20" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_ar" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="104" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_af" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_arrow" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="tap_open_file(file_token)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="116" y="158" as="sourcePoint" />
+            <mxPoint x="304" y="158" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="2. Frontend pide acceso al archivo (manda device_id para tracking)" vertex="1">
+          <mxGeometry height="16" width="800" x="20" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_arrow" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="GET /v1/files/{file_token}/access   [Authorization: Bearer user_jwt | Device-ID: uuid]">
+          <mxGeometry relative="1" x="-0.3191" y="12" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="316" y="221.52" as="sourcePoint" />
+            <mxPoint x="504" y="221.52" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="3. API Gateway valida JWT y delega al Auth Service" vertex="1">
+          <mxGeometry height="16" width="700" x="20" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_aa" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="704" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_arrow" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="verifyIdentity(user_id, file_token)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="516" y="260" as="sourcePoint" />
+            <mxPoint x="704" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="4. Auth le pregunta al Vault si este usuario puede ver el archivo" vertex="1">
+          <mxGeometry height="16" width="900" x="20" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_aa" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="704" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_av" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="904" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_arrow" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#d6b656;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="checkPolicy(file_token, user_id, device_id)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="716" y="310" as="sourcePoint" />
+            <mxPoint x="904" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dec" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;align=left;verticalAlign=top;" value="CHEQUEO EN VAULT:&lt;br&gt;policy activa?&lt;br&gt;user en allowlist?&lt;br&gt;vistas disponibles?&lt;br&gt;&lt;br&gt;Todo OK → signed_url&lt;br&gt;Falla algo → 403" vertex="1">
+          <mxGeometry height="90" width="230" x="860" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="p5l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="5. Vault genera signed_url (expira en 60s, no se puede reusar)" vertex="1">
+          <mxGeometry height="16" width="900" x="20" y="432" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_av" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="904" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_aa" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="704" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_arrow" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#aaaaaa;dashed=1;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="policy_ok:true + signed_url(TTL=60s) + viewer_config + views_remaining">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="904" y="460" as="sourcePoint" />
+            <mxPoint x="716" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p5_n" parent="1" style="text;html=1;fontSize=8;fillColor=#fff2cc;strokeColor=#d6b656;align=left;whiteSpace=wrap;" value="Cada vez que abres el archivo se genera un URL nuevo. Si copias el URL no te sirve despues de 60s." vertex="1">
+          <mxGeometry height="18" width="500" x="660" y="474" as="geometry" />
+        </mxCell>
+        <mxCell id="p6l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="6. Auth registra el acceso en el Audit Log" vertex="1">
+          <mxGeometry height="16" width="800" x="20" y="504" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_aa" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="704" y="522" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_al" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="1104" y="522" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_arrow" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="logAccess(user_id, file_token, device_id, ip, timestamp, action=VIEW)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="716" y="532" as="sourcePoint" />
+            <mxPoint x="1104" y="532" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p6_n" parent="1" style="text;html=1;fontSize=8;fillColor=#f5f5f5;strokeColor=#cccccc;align=left;whiteSpace=wrap;" value="El sender puede revisar despues quien abrio el archivo, desde que dispositivo, IP y hora." vertex="1">
+          <mxGeometry height="18" width="460" x="860" y="546" as="geometry" />
+        </mxCell>
+        <mxCell id="p7l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="7. Auth Service retorna signed_url y viewer_config al API Gateway" vertex="1">
+          <mxGeometry height="16" width="800" x="20" y="576" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_aa" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="704" y="594" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="594" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_arrow" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#aaaaaa;dashed=1;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="200 OK  { signed_url, viewer_config:{ download:false, print:false, copy:false, ttl:60 } }">
+          <mxGeometry relative="1" y="-14" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="704" y="604" as="sourcePoint" />
+            <mxPoint x="516" y="604" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p8l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="8. Frontend muestra el archivo en un viewer embebido con restricciones" vertex="1">
+          <mxGeometry height="16" width="800" x="20" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="654" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_af" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="654" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_arrow" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#aaaaaa;dashed=1;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="render_secure_viewer(signed_url, viewer_config)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="504" y="664" as="sourcePoint" />
+            <mxPoint x="316" y="664" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p8_n" parent="1" style="text;html=1;fontSize=8;fillColor=#f5f5f5;strokeColor=#cccccc;align=left;whiteSpace=wrap;" value="Se usa un iframe sandboxed que bloquea descarga, impresion y clipboard. El URL interno no queda expuesto." vertex="1">
+          <mxGeometry height="18" width="560" x="260" y="678" as="geometry" />
+        </mxCell>
+        <mxCell id="p9l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="9. Receiver visualiza el archivo con indicador de cerrojo activo" vertex="1">
+          <mxGeometry height="16" width="700" x="20" y="696" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_arrow" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#aaaaaa;dashed=1;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="UI: archivo visible en viewer — sin descarga — cerrojo activo">
+          <mxGeometry relative="1" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="304" y="759.52" as="sourcePoint" />
+            <mxPoint x="116" y="759.52" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fn1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;align=left;verticalAlign=top;" value="&lt;b&gt;SI policy.active == false (cerrojo activado)&lt;/b&gt;&lt;br&gt;El Vault dice que no y Auth manda 403 al Frontend.&lt;br&gt;La UI muestra: &#39;Este archivo fue revocado por el remitente.&#39;" vertex="1">
+          <mxGeometry height="70" width="540" x="20" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="fn2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;verticalAlign=top;" value="&lt;b&gt;PUNTO CLAVE&lt;/b&gt;&lt;br&gt;Cada apertura pasa por verificacion completa. No hay cache de permisos ni acceso permanente.&lt;br&gt;Si el sender revoca, el proximo intento de apertura falla." vertex="1">
+          <mxGeometry height="70" width="600" x="580" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="s14KkUG4MSHxu50Qd3nr-2" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" target="p2_af" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="95" as="sourcePoint" />
+            <mxPoint x="310" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_af" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="s14KkUG4MSHxu50Qd3nr-6" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" target="p2_ag" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="95" as="sourcePoint" />
+            <mxPoint x="510" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="s14KkUG4MSHxu50Qd3nr-7" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" target="p9_ar" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="95" as="sourcePoint" />
+            <mxPoint x="110" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p9_ar" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="104" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="s14KkUG4MSHxu50Qd3nr-8" edge="1" parent="1" source="p2_af" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" target="p9_af" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="232" as="sourcePoint" />
+            <mxPoint x="310" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p9_af" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="750" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Flujo 3 - Revocar Acceso" id="f3">
+    <mxGraphModel dx="1084" dy="619" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ttl" parent="1" style="text;html=1;fontSize=13;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="FLUJO 3 — Sender Revoca Acceso al Archivo (Cerrojo en Tiempo Real)" vertex="1">
+          <mxGeometry height="22" width="1100" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" parent="1" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" value="El sender desactiva el archivo desde su panel. El Vault mata los signed_url en cache al toque y avisa al receiver. Despues de eso, todo intento da 403." vertex="1">
+          <mxGeometry height="16" width="1300" x="20" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_s" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Sender&lt;/b&gt;&lt;br&gt;Propietario" vertex="1">
+          <mxGeometry height="40" width="100" x="60" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_f" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Frontend&lt;/b&gt;&lt;br&gt;Panel control" vertex="1">
+          <mxGeometry height="40" width="100" x="260" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_g" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br&gt;Auth + Rate Limit" vertex="1">
+          <mxGeometry height="40" width="100" x="460" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_v" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Secure Vault&lt;/b&gt;&lt;br&gt;Policy + Cache" vertex="1">
+          <mxGeometry height="40" width="100" x="660" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_m" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Message Service&lt;/b&gt;&lt;br&gt;Notificaciones" vertex="1">
+          <mxGeometry height="40" width="100" x="860" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_l" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Audit Log&lt;/b&gt;&lt;br&gt;Trazabilidad" vertex="1">
+          <mxGeometry height="40" width="100" x="1060" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_r" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Receiver&lt;/b&gt;&lt;br&gt;Destinatario" vertex="1">
+          <mxGeometry height="40" width="100" x="1260" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_s" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="95" as="sourcePoint" />
+            <mxPoint x="110" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_f" edge="1" parent="1" source="p2_af" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="95" as="sourcePoint" />
+            <mxPoint x="310" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_g" edge="1" parent="1" source="p3_ag" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="95" as="sourcePoint" />
+            <mxPoint x="510" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_v" edge="1" parent="1" source="p3_av" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="710" y="95" as="sourcePoint" />
+            <mxPoint x="710" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_m" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="910" y="95" as="sourcePoint" />
+            <mxPoint x="910" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_l" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="95" as="sourcePoint" />
+            <mxPoint x="1110" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_r" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1310" y="95" as="sourcePoint" />
+            <mxPoint x="1310" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="1. Sender entra al panel de archivos y revoca el acceso" vertex="1">
+          <mxGeometry height="16" width="700" x="20" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_as" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="104" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_af" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="tap_revoke_access(file_token)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="116" y="158" as="sourcePoint" />
+            <mxPoint x="304" y="158" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="2. Frontend manda PATCH con active:false (solo el owner puede)" vertex="1">
+          <mxGeometry height="16" width="900" x="20" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="PATCH /v1/files/{file_token}/policy   { active:false, reason:&lt;opcional&gt; }">
+          <mxGeometry relative="1" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="316" y="219.63" as="sourcePoint" />
+            <mxPoint x="504" y="219.63" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="3. Gateway verifica que es el owner y pasa la orden al Vault" vertex="1">
+          <mxGeometry height="16" width="700" x="20" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#b85450;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="setPolicy(file_token, { active:false, updated_by:sender_id, updated_at:ts })">
+          <mxGeometry relative="1" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="516" y="269.63" as="sourcePoint" />
+            <mxPoint x="704" y="269.63" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="4. Vault actualiza policy y borra signed_urls del cache" vertex="1">
+          <mxGeometry height="16" width="800" x="20" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;align=left;verticalAlign=top;" value="Vault hace:&lt;br&gt;1. policy.active = false&lt;br&gt;2. Borra signed_url del cache&lt;br&gt;3. Mete file_token en blacklist (Redis)&lt;br&gt;4. URLs existentes dejan de funcionar" vertex="1">
+          <mxGeometry height="76" width="320" x="660" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="p5l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="5. Se registra la revocacion en Audit Log" vertex="1">
+          <mxGeometry height="16" width="700" x="20" y="388" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_av" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="704" y="406" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_al" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="1104" y="406" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="logRevocation(file_token, sender_id, timestamp, reason)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="716" y="416" as="sourcePoint" />
+            <mxPoint x="1104" y="416" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p6l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="6. Vault confirma al Gateway" vertex="1">
+          <mxGeometry height="16" width="600" x="20" y="438" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_av" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="704" y="456" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="456" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#aaaaaa;dashed=1;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="200 OK  { revoked:true, revoked_at:timestamp }">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="704" y="466" as="sourcePoint" />
+            <mxPoint x="516" y="466" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p7l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="7. Gateway le dice al Message Service que avise al receiver" vertex="1">
+          <mxGeometry height="16" width="800" x="20" y="488" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="506" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_am" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="904" y="506" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="notifyRevocation(file_token, receiver_id, type=SENDER_REVOKED)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="516" y="516" as="sourcePoint" />
+            <mxPoint x="904" y="516" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p8l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="8. Push al Receiver — en su chat el archivo aparece sellado/bloqueado" vertex="1">
+          <mxGeometry height="16" width="900" x="20" y="538" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_am" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="904" y="556" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_ar" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="1304" y="556" as="geometry" />
+        </mxCell>
+        <mxCell id="p8_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#b85450;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="PUSH: { file_token, status:REVOKED, msg:&#39;Acceso al archivo ha sido revocado por el remitente&#39; }">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="916" y="566" as="sourcePoint" />
+            <mxPoint x="1304" y="566" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p8_n" parent="1" style="text;html=1;fontSize=8;fillColor=#f8cecc;strokeColor=#b85450;align=left;whiteSpace=wrap;" value="Si el receiver lo intenta abrir despues, recibe 403. En la UI se ve como sellado." vertex="1">
+          <mxGeometry height="18" width="380" x="1060" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="p9l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="9. Gateway confirma al Frontend del sender" vertex="1">
+          <mxGeometry height="16" width="700" x="30" y="612" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="628" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_af" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="628" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#aaaaaa;dashed=1;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="200 OK  { revoked:true, notified:true }">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="504" y="638" as="sourcePoint" />
+            <mxPoint x="316" y="638" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p9_af2" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="658" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_as" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="104" y="658" as="geometry" />
+        </mxCell>
+        <mxCell id="p9_arr2" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#aaaaaa;dashed=1;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="UI: acceso revocado — archivo bloqueado para todos">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="304" y="668" as="sourcePoint" />
+            <mxPoint x="116" y="668" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fn1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;align=left;verticalAlign=top;" value="&lt;b&gt;EFECTO INMEDIATO — Sin ventana de gracia&lt;/b&gt;&lt;br&gt;Si el receiver tiene un signed_url copiado o abierto, deja de servir de inmediato.&lt;br&gt;Ya el TTL de 60s del Flujo 2 daba una ventana chica; con la revocacion se cierra a cero." vertex="1">
+          <mxGeometry height="80" width="560" x="20" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="fn2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;align=left;verticalAlign=top;" value="&lt;b&gt;REQUERIMIENTO DEL CLIENTE CUBIERTO&lt;/b&gt;&lt;br&gt;&#39;Que el archivo por chat se pueda desactivar y nadie mas pueda dentro de la red de chats.&#39;&lt;br&gt;El sender mantiene control despues de enviar, sin depender del receiver.&lt;br&gt;Funciona para cualquier tipo de archivo." vertex="1">
+          <mxGeometry height="80" width="660" x="600" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="UAC9d-rIfo9JKb_hb38h-1" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" target="p2_af" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="95" as="sourcePoint" />
+            <mxPoint x="310" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_af" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="UAC9d-rIfo9JKb_hb38h-2" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" target="p2_ag" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="95" as="sourcePoint" />
+            <mxPoint x="510" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="UAC9d-rIfo9JKb_hb38h-3" edge="1" parent="1" source="p2_ag" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" target="p3_ag" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="230" as="sourcePoint" />
+            <mxPoint x="510" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="UAC9d-rIfo9JKb_hb38h-4" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" target="p3_av" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="710" y="95" as="sourcePoint" />
+            <mxPoint x="710" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3_av" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="704" y="260" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Flujo 4 - Reenvio Bloqueado" id="f4">
+    <mxGraphModel dx="2020" dy="1110" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ttl" parent="1" style="text;html=1;fontSize=13;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="FLUJO 4 — Intento de Reenvio Bloqueado (Forward Prevention)" vertex="1">
+          <mxGeometry height="22" width="900" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" parent="1" style="text;html=1;fontSize=9;fillColor=none;strokeColor=none;align=left;fontColor=#555555;" value="El receiver intenta reenviar a alguien que no esta en el allowlist. El Vault lo bloquea y queda registrado. Opcionalmente se le avisa al sender." vertex="1">
+          <mxGeometry height="16" width="1300" x="20" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_r" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Receiver&lt;/b&gt;&lt;br&gt;Intenta reenviar" vertex="1">
+          <mxGeometry height="40" width="100" x="60" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_f" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Frontend&lt;/b&gt;&lt;br&gt;App del receiver" vertex="1">
+          <mxGeometry height="40" width="100" x="260" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_g" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br&gt;Auth + Rate Limit" vertex="1">
+          <mxGeometry height="40" width="100" x="460" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_v" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Auth + Vault&lt;/b&gt;&lt;br&gt;Policy + Allowlist" vertex="1">
+          <mxGeometry height="40" width="100" x="660" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_l" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Audit Log&lt;/b&gt;&lt;br&gt;Trazabilidad" vertex="1">
+          <mxGeometry height="40" width="100" x="860" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_t" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Third Party&lt;/b&gt;&lt;br&gt;No autorizado" vertex="1">
+          <mxGeometry height="40" width="100" x="1060" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ac_n" parent="1" style="shape=mxgraph.sequence.actor;fillColor=#f5f5f5;strokeColor=#555555;fontColor=#333;fontSize=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;Notif. Service&lt;/b&gt;&lt;br&gt;Alerta al Sender" vertex="1">
+          <mxGeometry height="40" width="100" x="1260" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_r" edge="1" parent="1" source="p7_ar" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="95" as="sourcePoint" />
+            <mxPoint x="110" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_f" edge="1" parent="1" source="p7_af2" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="95" as="sourcePoint" />
+            <mxPoint x="310" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_g" edge="1" parent="1" source="p7_ag" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="95" as="sourcePoint" />
+            <mxPoint x="510" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_v" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="710" y="95" as="sourcePoint" />
+            <mxPoint x="710" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_l" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="910" y="95" as="sourcePoint" />
+            <mxPoint x="910" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_t" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1110" y="95" as="sourcePoint" />
+            <mxPoint x="1110" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ll_n" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1310" y="95" as="sourcePoint" />
+            <mxPoint x="1310" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="1. Receiver intenta reenviar el archivo a otro contacto" vertex="1">
+          <mxGeometry height="16" width="800" x="20" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_ar" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="104" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_af" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="tap_forward(file_token, to:third_party_id)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="116" y="158" as="sourcePoint" />
+            <mxPoint x="304" y="158" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="2. Frontend ejecuta POST de forward al API Gateway" vertex="1">
+          <mxGeometry height="16" width="600" x="20" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_af" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="POST /v1/files/forward   { file_token, from:receiver_id, to:third_party_id, room_id }">
+          <mxGeometry relative="1" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="316" y="230" as="sourcePoint" />
+            <mxPoint x="504" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="3. Gateway pide al Vault que verifique si puede reenviar" vertex="1">
+          <mxGeometry height="16" width="800" x="20" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_av" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="704" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#d6b656;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="checkForwardPermission(file_token, requester_id:receiver_id, target_id:third_party_id)">
+          <mxGeometry relative="1" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="516" y="280" as="sourcePoint" />
+            <mxPoint x="704" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dec" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;align=left;verticalAlign=top;fontStyle=1;" value="VAULT CHEQUEA:&lt;br&gt;policy activa? SI&lt;br&gt;can_forward habilitado? NO&lt;br&gt;destinatario en allowlist? NO&lt;br&gt;→ FORWARD BLOQUEADO" vertex="1">
+          <mxGeometry height="86" width="290" x="660" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="p4l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="4. Queda registrado en Audit Log: quien intento, a quien, y cuando" vertex="1">
+          <mxGeometry height="16" width="900" x="20" y="398" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_av" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="704" y="416" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_al" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="904" y="416" as="geometry" />
+        </mxCell>
+        <mxCell id="p4_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="logBlockedForward(file_token, requester_id, target_id, timestamp, reason=FORWARD_NOT_ALLOWED)">
+          <mxGeometry relative="1" y="16" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="716" y="426" as="sourcePoint" />
+            <mxPoint x="904" y="426" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4_n" parent="1" style="text;html=1;fontSize=8;fillColor=#f5f5f5;strokeColor=#cccccc;align=left;whiteSpace=wrap;" value="El sender puede ver en su panel que el receiver intento reenviar y a quien." vertex="1">
+          <mxGeometry height="18" width="550" x="660" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="p5l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="5. Si esta configurado, se le avisa al Sender del intento" vertex="1">
+          <mxGeometry height="16" width="900" x="20" y="468" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_av" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="704" y="486" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_an" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="1304" y="486" as="geometry" />
+        </mxCell>
+        <mxCell id="p5_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#333333;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="alertSender(owner_id, event=FORWARD_BLOCKED, by:receiver_id, to:third_party_id)   [si alert_on_forward_attempt:true]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="716" y="496" as="sourcePoint" />
+            <mxPoint x="1304" y="496" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p6l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="6. Vault retorna 403 Forbidden al API Gateway — el tercero nunca recibe nada" vertex="1">
+          <mxGeometry height="16" width="800" x="20" y="518" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_av" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="704" y="536" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="536" as="geometry" />
+        </mxCell>
+        <mxCell id="p6_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#aaaaaa;dashed=1;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="403 Forbidden  { error:FORWARD_NOT_ALLOWED, policy.can_forward:false }">
+          <mxGeometry relative="1" y="-16" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="704" y="546" as="sourcePoint" />
+            <mxPoint x="516" y="546" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p7l" parent="1" style="text;html=1;fontSize=9;fontStyle=1;fillColor=none;strokeColor=none;align=left;" value="7. Gateway devuelve 403 al Frontend — el tercero nunca se entera" vertex="1">
+          <mxGeometry height="16" width="800" x="20" y="556" as="geometry" />
+        </mxCell>
+        <mxCell id="p7_arr" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#aaaaaa;dashed=1;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="403 Forbidden  { error:FORWARD_NOT_ALLOWED }">
+          <mxGeometry relative="1" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="504" y="609.6" as="sourcePoint" />
+            <mxPoint x="316" y="609.6" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p7_arr2" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#aaaaaa;dashed=1;fontSize=8;verticalAlign=bottom;labelBackgroundColor=none;" value="UI: &#39;No tienes permiso para compartir este archivo&#39;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="304" y="651.6" as="sourcePoint" />
+            <mxPoint x="116" y="651.6" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tp_n" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;fontStyle=1;align=left;" value="El tercero no recibe nada: ni notificacion, ni data, ni referencia." vertex="1">
+          <mxGeometry height="36" width="320" x="1060" y="606" as="geometry" />
+        </mxCell>
+        <mxCell id="fn1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;align=left;verticalAlign=top;" value="&lt;b&gt;PAIN DEL CLIENTE RESUELTO&lt;/b&gt;&lt;br&gt;&#39;Si mandas un archivo por WhatsApp no sabes que hace la otra persona con el.&#39;&lt;br&gt;Aca el sender sabe si alguien intento reenviar, a quien y cuando.&lt;br&gt;Funciona para cualquier tipo de archivo." vertex="1">
+          <mxGeometry height="120" width="560" x="20" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="fn2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;align=left;verticalAlign=top;" value="&lt;b&gt;OPCIONES DE POLICY CONFIGURABLES&lt;/b&gt;&lt;br&gt;can_forward: true/false&lt;br&gt;allowlist: [user_ids]&lt;br&gt;can_screenshot: true/false&lt;br&gt;ttl_views: N / null (se auto-revoca despues de N aperturas)&lt;br&gt;alert_on_forward_attempt: true/false&lt;br&gt;expiry_date: timestamp&lt;br&gt;watermark: true/false" vertex="1">
+          <mxGeometry height="120" width="640" x="600" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="cWT0HvGKAy_fS9AMh4WS-1" parent="1" style="text;html=1;fontSize=8;fillColor=#f5f5f5;strokeColor=#cccccc;align=left;whiteSpace=wrap;" value="La UI esconde el boton de forward si can_forward=false, pero de todos modos el backend siempre verifica. No confiamos en el cliente." vertex="1">
+          <mxGeometry height="18" width="550" x="20" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="cWT0HvGKAy_fS9AMh4WS-2" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" target="p7_ar" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="95" as="sourcePoint" />
+            <mxPoint x="110" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p7_ar" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="104" y="642" as="geometry" />
+        </mxCell>
+        <mxCell id="cWT0HvGKAy_fS9AMh4WS-3" edge="1" parent="1" source="p7_af" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" target="p7_af2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="95" as="sourcePoint" />
+            <mxPoint x="310" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p7_af2" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="642" as="geometry" />
+        </mxCell>
+        <mxCell id="cWT0HvGKAy_fS9AMh4WS-4" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" target="p7_af" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="95" as="sourcePoint" />
+            <mxPoint x="310" y="642" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p7_af" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="304" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="cWT0HvGKAy_fS9AMh4WS-5" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#aaaaaa;" target="p7_ag" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="95" as="sourcePoint" />
+            <mxPoint x="510" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p7_ag" parent="1" style="fillColor=#ffffff;strokeColor=#555555;" value="" vertex="1">
+          <mxGeometry height="20" width="12" x="504" y="600" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
